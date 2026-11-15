@@ -43,7 +43,16 @@ export const units: Unit[] = [
   {
     slug: "raiar-do-sol",
     name: "Unidade Raiar do Sol",
-    mapHref: "#",
-    status: "coming-soon",
+    mapHref:
+      "https://www.google.com/maps/place/Auto+Posto+Estrela+D%E2%80%99alva/@2.7834146,-60.7262656,17z/data=!4m6!3m5!1s0x8d9305003b340287:0x705adf6401d5f7b2!8m2!3d2.7834146!4d-60.7262656",
+    whatsapp: "5595991535738",
+    status: "open",
+  },
+  {
+    slug: "aparecida",
+    name: "Unidade Aparecida",
+    mapHref: "https://maps.app.goo.gl/yuLH19p4ouXXNZcYA",
+    whatsapp: "5595991186739",
+    status: "open",
   },
 ];
