@@ -1,7 +1,6 @@
 import { useEffect } from "react";
-import { motion } from "framer-motion";
 
-import { Particles, HeroWord } from "@/components/hub/Hero";
+import { LavouraFooter, LavouraHero, LavouraMarquee, LavouraPage } from "@/components/hub/Lavoura";
 import { LinkCard, type LinkItem } from "@/components/hub/LinkCard";
 import { UnitCard } from "@/components/hub/UnitCard";
 import { FRANCHISE_HREF, units } from "@/data/units.config";
@@ -15,69 +14,25 @@ const franchiseLink: LinkItem = {
   trackingId: "hub_franqueado",
 };
 
+const MARQUEE = ["Lava", "Seca", "Café", "Brinquedoteca", "Coworking", "Autosserviço"];
+
 /* ── Página (hub de unidades) ───────────────────────────────── */
 export default function Index() {
   useEffect(() => { trackPageView(); }, []);
 
   return (
-    <div className="page-root">
-      <div className="hero-section">
-        <Particles />
+    <LavouraPage>
+      <LavouraHero status="Escolha sua unidade" />
+      <LavouraMarquee palavras={MARQUEE} />
 
-        <div className="hero-circles" aria-hidden="true">
-          <span className="hero-circle hero-circle-1" />
-          <span className="hero-circle hero-circle-2" />
-        </div>
-
-        <motion.div
-          className="logo-wrap"
-          initial={{ scale: 0.7, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 80, damping: 14, delay: 0.05 }}
-        >
-          <img
-            src="/lovable-uploads/fcf9fc5b-331b-4bca-9b23-23ba236493d6.png"
-            alt="Lavanderia Lavoura"
-            width={160}
-            height={160}
-            className="logo-img"
-          />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.5 }}
-        >
-          <HeroWord />
-        </motion.div>
-
-        <motion.div
-          className="hero-status"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
-        >
-          <span className="status-dot" aria-hidden="true" />
-          Escolha sua unidade
-        </motion.div>
-      </div>
-
-      <div className="links-section">
+      <main className="lv-links stagger-children">
         <LinkCard link={franchiseLink} index={0} />
         {units.map((unit, i) => (
           <UnitCard key={unit.slug} unit={unit} index={i + 1} />
         ))}
-      </div>
+      </main>
 
-      <motion.p
-        className="page-footer"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9 }}
-      >
-        © {new Date().getFullYear()} Lavanderia Lavoura
-      </motion.p>
-    </div>
+      <LavouraFooter />
+    </LavouraPage>
   );
 }

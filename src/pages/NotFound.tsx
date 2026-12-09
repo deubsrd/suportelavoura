@@ -1,6 +1,9 @@
 // src/pages/NotFound.tsx
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Home } from "lucide-react";
+
+import { LavouraFooter, LavouraHero, LavouraPage } from "@/components/hub/Lavoura";
 
 const NotFound = () => {
   const location = useLocation();
@@ -10,15 +13,20 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Página não encontrada</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Voltar ao início
-        </a>
-      </div>
-    </div>
+    <LavouraPage>
+      <LavouraHero status="Página não encontrada" emBreve />
+      <main className="lv-links stagger-children" style={{ paddingTop: "1.5rem" }}>
+        <div className="btn-lavoura-wrap">
+          <Link to="/" className="btn-lavoura">
+            <span className="lv-card-icon" aria-hidden="true">
+              <Home className="h-5 w-5" />
+            </span>
+            <span className="lv-card-label">Voltar ao início</span>
+          </Link>
+        </div>
+      </main>
+      <LavouraFooter />
+    </LavouraPage>
   );
 };
 

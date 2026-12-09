@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Headphones, Building2, Bike, Compass, MessageCircle } from "lucide-react";
+import { MapPin, Headphones, Building2, Bike, Compass, MessageCircle, ArrowUpRight } from "lucide-react";
 
 import { trackLinkClick } from "@/data/analytics";
 
@@ -25,7 +25,66 @@ const iconMap = {
   chat: MessageCircle,
 } as const;
 
-export function LinkCard({ link, index }: { link: LinkItem; index: number }) {
+/** Cartão de link na identidade Lavoura (páginas da marca). */
+function LavouraLinkCard({ link }: { link: LinkItem }) {
+  const Icon = iconMap[link.icon];
+  const isWa = link.icon === "support";
+  const cls = link.highlight
+    ? "btn-lavoura"
+    : ["lv-card", isWa ? "lv-card-wa" : "", link.disabled ? "lv-card-disabled" : ""].filter(Boolean).join(" ");
+
+  const content = (
+    <>
+      <span className="lv-card-icon" aria-hidden="true">
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="lv-card-label">
+        {link.label}
+        {link.description && <span className="lv-card-desc">{link.description}</span>}
+      </span>
+      {link.badge || link.disabled ? (
+        <span className="lv-card-badge">{link.badge ?? "Em breve"}</span>
+      ) : (
+        <span className="lv-card-arrow" aria-hidden="true">
+          <ArrowUpRight className="h-5 w-5" />
+        </span>
+      )}
+    </>
+  );
+
+  if (link.disabled) {
+    return <div aria-disabled="true" className={cls}>{content}</div>;
+  }
+
+  const a = (
+    <a
+      href={link.href}
+      target={link.internal ? undefined : "_blank"}
+      rel={link.internal ? undefined : "noopener noreferrer"}
+      className={cls}
+      onClick={() => {
+        trackLinkClick(link.trackingId, link.label);
+        link.onClick?.();
+      }}
+    >
+      {content}
+    </a>
+  );
+  return link.highlight ? <div className="btn-lavoura-wrap">{a}</div> : a;
+}
+
+export function LinkCard({
+  link,
+  index,
+  variant = "lavoura",
+}: {
+  link: LinkItem;
+  index: number;
+  /** "classic" mantém o visual próprio da página pessoal (/albuquerque). */
+  variant?: "lavoura" | "classic";
+}) {
+  if (variant === "lavoura") return <LavouraLinkCard link={link} />;
+
   const Icon = iconMap[link.icon];
   const isWa = link.icon === "support";
 

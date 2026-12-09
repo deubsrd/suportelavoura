@@ -1,11 +1,13 @@
+@import "./styles/lavoura.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 160 30% 18%;
-    --foreground: 0 0% 96%;
+    --background: 0 0% 99%;
+    --foreground: 157 16% 12%;
     --card: 160 25% 22%;
     --card-foreground: 0 0% 96%;
     --popover: 160 25% 22%;

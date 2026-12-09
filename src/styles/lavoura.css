@@ -1,0 +1,711 @@
+/*
+ * Identidade visual Lavoura — a mesma do site da franquia
+ * (lavanderialavoura.com.br) e do Delivery: Nunito 600–900 (arquivos em
+ * /public/fonts), verde #394f3e, noite #1a2420, laranja #e17c4c, azul
+ * #5cb5e6 e branco #fdfdfd; títulos em caixa alta peso 900 com "tarja"
+ * verde e palavra de impacto laranja contornada de branco; bolhas de sabão,
+ * tambor de máquina girando e palavras subindo de uma máscara.
+ *
+ * Usada pelas páginas da marca (/, /unidade, /franquia). A página pessoal
+ * /albuquerque mantém a identidade própria (index.css).
+ */
+@font-face {
+  font-family: "Nunito Lavoura";
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/nunito-600.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Nunito Lavoura";
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/nunito-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Nunito Lavoura";
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/nunito-800.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Nunito Lavoura";
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/nunito-900.woff2) format("woff2");
+}
+
+.lv-page {
+  --lv-forest: #394f3e;
+  --lv-forest-deep: #253530;
+  --lv-night: #1a2420;
+  --lv-orange: #e17c4c;
+  --lv-orange-deep: #b85f33;
+  --lv-sky: #5cb5e6;
+  --lv-white: #fdfdfd;
+  --lv-sand: #eef1ed;
+  --lv-line: #e2e5e1;
+  --lv-muted: #5d6b63;
+  --lv-shadow-card: 0 1px 2px rgba(26, 36, 32, 0.05), 0 10px 26px rgba(26, 36, 32, 0.08);
+  --lv-shadow-lift: 0 2px 4px rgba(26, 36, 32, 0.06), 0 20px 40px rgba(26, 36, 32, 0.16);
+  --ease-lavoura: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: var(--lv-white);
+  color: var(--lv-night);
+  font-family: "Nunito Lavoura", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.lv-page button,
+.lv-page input,
+.lv-page select {
+  font-family: inherit;
+}
+.lv-page ::selection {
+  background: rgba(225, 124, 76, 0.25);
+}
+
+/* ── Hero escuro ─────────────────────────────────────────────── */
+.lv-hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--lv-white);
+  text-align: center;
+  padding: 2.75rem 1.25rem 5.5rem;
+}
+.lv-hero-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 34rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lv-logo {
+  height: 3rem;
+  width: auto;
+  transition: transform 0.3s;
+}
+.lv-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Fundo verde-noite com luz nos cantos */
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(57, 79, 62, 0.55), transparent 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(37, 53, 48, 0.9), transparent 55%),
+    #1a2420;
+}
+.hero-pattern {
+  background-image:
+    radial-gradient(circle at 18% 85%, rgba(225, 124, 76, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 15%, rgba(92, 181, 230, 0.12) 0%, transparent 40%);
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Títulos no padrão da landing ────────────────────────────── */
+.ttl {
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.tarja {
+  display: inline-block;
+  color: var(--lv-white);
+  background: var(--lv-forest);
+  padding: 0.16em 0.34em 0.1em;
+  border-radius: 0.3em;
+  margin: 0 0 0.08em;
+  border: 3px solid var(--lv-white);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.imp {
+  display: inline-block;
+  color: var(--lv-orange);
+  -webkit-text-stroke: 0.2em var(--lv-white);
+  paint-order: stroke fill;
+  margin-top: 0.05em;
+  padding: 0 0.06em;
+  text-shadow: 0 0.08em 0 rgba(0, 0, 0, 0.35);
+}
+.kicker {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lv-sky);
+}
+.tag-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 7px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(253, 253, 253, 0.86);
+  background: rgba(26, 36, 32, 0.5);
+  border: 1.5px solid rgba(253, 253, 253, 0.16);
+}
+.lv-live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #4ade80;
+}
+.lv-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid #4ade80;
+  animation: lv-ping 1.8s ease-out infinite;
+}
+.lv-live-dot-soon,
+.lv-live-dot-soon::after {
+  background: var(--lv-orange);
+  border-color: var(--lv-orange);
+}
+.lv-live-dot-soon::after {
+  background: none;
+}
+
+/* Palavra rotativa + bolinhas de posição */
+.lv-rotator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* A palavra fica menor que "AQUI TEM" para caber a mais longa
+   ("brinquedoteca!") na largura de um celular. */
+.lv-rotator-slot {
+  position: relative;
+  display: block;
+  height: 1.12em;
+  margin-top: 0.12em;
+  font-size: min(0.82em, 8.4vw);
+  white-space: nowrap;
+}
+.lv-dots {
+  margin-top: 0.85rem;
+  display: flex;
+  gap: 6px;
+}
+.lv-dots span {
+  height: 4px;
+  width: 6px;
+  border-radius: 999px;
+  background: rgba(253, 253, 253, 0.25);
+  transition: all 0.5s var(--ease-lavoura);
+}
+.lv-dots span.on {
+  width: 24px;
+  background: var(--lv-orange);
+}
+
+/* Palavras entrando uma a uma */
+.mask-word {
+  display: inline-block;
+}
+.mask-word > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.7em) rotate(3deg);
+  animation: word-in 0.6s var(--ease-pop) forwards;
+}
+
+/* ── Seção de links (fundo claro) ────────────────────────────── */
+.lv-links {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.lv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.6rem 0 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lv-night);
+}
+.lv-section-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lv-orange);
+}
+
+/* Cartão de link claro */
+.lv-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 0.8rem;
+  border-radius: 1.375rem;
+  background: #fff;
+  border: 1.5px solid var(--lv-line);
+  box-shadow: var(--lv-shadow-card);
+  color: var(--lv-night);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.45s var(--ease-lavoura),
+    box-shadow 0.45s var(--ease-lavoura),
+    border-color 0.3s;
+}
+a.lv-card:hover,
+button.lv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lv-shadow-lift);
+  border-color: rgba(225, 124, 76, 0.45);
+}
+a.lv-card:active,
+button.lv-card:active {
+  transform: translateY(1px) scale(0.99);
+}
+.lv-card-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.95rem;
+  background: var(--lv-sand);
+  color: var(--lv-forest);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.45s var(--ease-pop);
+}
+a.lv-card:hover .lv-card-icon,
+button.lv-card:hover .lv-card-icon {
+  background: var(--lv-orange);
+  color: #fff;
+  transform: rotate(-8deg) scale(1.06);
+}
+.lv-card-wa .lv-card-icon {
+  background: rgba(37, 211, 102, 0.14);
+  color: #1a9e50;
+}
+a.lv-card-wa:hover .lv-card-icon {
+  background: #25d366;
+  color: #fff;
+}
+.lv-card-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lv-card-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lv-muted);
+}
+.lv-card-arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: var(--lv-orange);
+  transition: transform 0.35s var(--ease-pop);
+}
+a.lv-card:hover .lv-card-arrow {
+  transform: translate(3px, -3px);
+}
+.lv-card-badge {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lv-orange-deep);
+  background: rgba(225, 124, 76, 0.12);
+}
+.lv-card-disabled {
+  cursor: default;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+/* Cartão expansível */
+.lv-expand {
+  border-radius: 1.375rem;
+  background: #fff;
+  border: 1.5px solid var(--lv-line);
+  box-shadow: var(--lv-shadow-card);
+  overflow: hidden;
+}
+.lv-expand > .lv-card {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+}
+.lv-expand > .lv-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+.lv-chevron {
+  flex-shrink: 0;
+  color: var(--lv-muted);
+  transition: transform 0.35s var(--ease-lavoura);
+}
+.lv-chevron.open {
+  transform: rotate(180deg);
+  color: var(--lv-orange);
+}
+.lv-expand-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0 0.9rem 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1.5px dashed var(--lv-line);
+  font-size: 0.9rem;
+  color: var(--lv-muted);
+}
+.lv-expand-body p {
+  margin: 0;
+}
+.lv-press-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--lv-sand);
+  color: var(--lv-night);
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    transform 0.3s var(--ease-lavoura);
+}
+.lv-press-link:hover {
+  background: rgba(225, 124, 76, 0.14);
+  transform: translateX(3px);
+}
+.lv-press-link svg {
+  flex-shrink: 0;
+  color: var(--lv-orange);
+}
+
+/* ── Botão principal (laranja 3D com brilho passando) ────────── */
+.btn-lavoura {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.75rem 1.1rem 0.75rem 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.02rem;
+  color: #fff;
+  text-decoration: none;
+  background: var(--lv-orange);
+  border: 3px solid var(--lv-white);
+  border-radius: 999px;
+  box-shadow:
+    0 6px 0 var(--lv-orange-deep),
+    0 12px 24px rgba(26, 36, 32, 0.22);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.btn-lavoura::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  left: -80px;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: sheen 3.2s ease-in-out infinite;
+  z-index: -1;
+}
+.btn-lavoura:hover {
+  transform: translateY(-2px);
+}
+.btn-lavoura:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 var(--lv-orange-deep),
+    0 4px 10px rgba(26, 36, 32, 0.2);
+}
+.btn-lavoura .lv-card-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 999px;
+}
+.btn-lavoura .lv-card-label {
+  font-weight: 900;
+}
+.btn-lavoura .lv-card-desc {
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.btn-lavoura .lv-card-arrow {
+  color: #fff;
+}
+.btn-lavoura .lv-card-badge {
+  color: #fff;
+  background: rgba(26, 36, 32, 0.22);
+}
+.btn-lavoura:hover .lv-card-arrow {
+  transform: translate(3px, -3px);
+}
+.btn-lavoura-wrap {
+  padding-bottom: 6px;
+}
+
+/* ── Faixa infinita ──────────────────────────────────────────── */
+.lv-marquee {
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--lv-line);
+  padding: 0.9rem 0;
+  margin-bottom: 1.25rem;
+}
+.lv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+.lv-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-right: 1.1rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--lv-night);
+  white-space: nowrap;
+}
+.lv-marquee-item::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--lv-orange);
+}
+
+/* ── Rodapé ──────────────────────────────────────────────────── */
+.lv-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1.25rem 2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--lv-muted);
+}
+.lv-footer img {
+  height: 1.6rem;
+  width: auto;
+  opacity: 0.85;
+}
+
+/* ── Motion ──────────────────────────────────────────────────── */
+.enter-up {
+  animation: enter-up 0.7s var(--ease-lavoura) both;
+}
+.stagger-children > * {
+  animation: enter-up 0.7s var(--ease-lavoura) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.43s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.51s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.59s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.67s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.75s; }
+.stagger-children > *:nth-child(n + 7) { animation-delay: 0.83s; }
+
+.bubble {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.28), rgba(92, 181, 230, 0.08) 60%);
+  border: 1.5px solid rgba(92, 181, 230, 0.45);
+  animation: bubble-rise var(--dur, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+.spin-slow {
+  animation: spin 60s linear infinite;
+}
+.spin-slow-reverse {
+  animation: spin 40s linear infinite reverse;
+}
+.float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+.pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+.wiggle {
+  animation: wiggle 5s ease-in-out infinite;
+}
+
+@keyframes word-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheen {
+  0%,
+  55% {
+    left: -80px;
+  }
+  100% {
+    left: 120%;
+  }
+}
+@keyframes bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(var(--drift, 20px), -50vh, 0);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 20px) * -0.5), -110vh, 0);
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+@keyframes wiggle {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70% {
+    transform: rotate(10deg);
+  }
+  80% {
+    transform: rotate(-10deg);
+  }
+  90% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes lv-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-page *,
+  .lv-page *::before,
+  .lv-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lv-page .bubble {
+    display: none;
+  }
+}

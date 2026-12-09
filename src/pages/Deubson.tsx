@@ -92,10 +92,11 @@ export default function Deubson() {
             key={link.trackingId}
             link={link.trackingId === "deubson_diagnostico_g4" ? { ...link, onClick: registerClick } : link}
             index={i}
+            variant="classic"
           />
         ))}
         <GuideCard index={personalLinks.length} />
-        <LinkCard link={whatsappLink} index={personalLinks.length + 1} />
+        <LinkCard link={whatsappLink} index={personalLinks.length + 1} variant="classic" />
       </div>
 
       <motion.p
