@@ -27,6 +27,13 @@ export const gabriel: PersonConfig = {
   ],
   after: [
     {
+      label: "Monitofin",
+      description: "Acesse a plataforma",
+      href: "https://monitofin.lovable.app/auth",
+      icon: "insight",
+      trackingId: "gabriel_monitofin",
+    },
+    {
       label: "Fale com um consultor",
       description: "Tire suas dúvidas com o Mateus, da equipe de expansão",
       href: whatsappMateus("Oi Mateus, vim pelo Instagram do Gabriel e quero saber da franquia Lavoura"),
